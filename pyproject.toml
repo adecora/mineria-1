@@ -1,0 +1,24 @@
+[project]
+name = "mineria-pec1"
+version = "0.1.0"
+description = "MIIA: Minería de datos, PEC 1"
+readme = "README.md"
+authors = [
+    { name = "Alejandro de Cora", email = "alejandrodecora@gmail.com" }
+]
+requires-python = ">=3.12"
+dependencies = [
+    "jupyterlab>=4.6.6",
+    "jupyterlab-quarto>=0.3.5",
+    "matplotlib>=3.11.2",
+    "numpy>=2.5.5",
+    "pandas>=3.1.1",
+    "scikit-learn>=1.9.1",
+]
+
+[project.scripts]
+mineria-pec1 = "mineria_pec1:main"
+
+[build-system]
+requires = ["uv_build>=0.12.10,<0.13.0"]
+build-backend = "uv_build"

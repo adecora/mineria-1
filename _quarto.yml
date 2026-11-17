@@ -1,0 +1,102 @@
+project:
+  type: website
+  output-dir: docs
+  render:
+    - mineria.ipynb
+  resources:
+    - mineria.ipynb
+  preview:
+    port: 4400
+    browser: true
+
+lang: es
+
+title: "MIIA: Minería de datos, PEC 1"
+author: "Alejandro de Cora"
+date: today
+
+title-meta: "MIIA: Minería de datos, PEC 1"
+author-meta: "Alejandro de Cora"
+subject: "https://alejandrodecora.es/cv"
+
+
+website:
+  title: "MIIA: Minería de datos, PEC 1"
+  search: true
+
+bibliography: references.bib
+csl: https://www.zotero.org/styles/ieee-access
+
+execute:
+  warning: false
+  message: false
+
+format:
+  html:
+    theme:
+      light: pandoc
+      dark: darkly
+    toc: true
+    toc-depth: 3
+    code-fold: false
+    code-tools: false
+    number-sections: true
+    format-links: false
+    other-links:
+      - text: PDF
+        icon: file-pdf
+        href: MIIA_Mineria_de_Datos_PEC1.pdf
+      - text: Jupyter
+        icon: file-code
+        href: mineria.ipynb
+
+  pdf:
+    output-file: MIIA_Aprendizaje_Profundo_PEC1.pdf
+    documentclass: scrartcl
+    titlepage: true
+    toc: true
+    number-sections: true
+    colorlinks: true
+    papersize: a4
+    geometry:
+      - margin=2.5cm
+    fig-pos: "H"
+    include-in-header:
+      text: |
+        \usepackage{needspace}
+        \usepackage{graphicx}
+        % Logo de la UNED en la portada
+        \titlehead{%
+          \centering
+          \includegraphics[width=0.22\textwidth]{assets/logo-uned.jpg}
+          \par\vspace{2cm}
+        }
+        % Ajuste de espacio entre título y autor en la portada
+        \usepackage{xpatch}
+        \makeatletter
+        \xpatchcmd{\@maketitle}
+          {\usekomafont{author}}
+          {\vspace{1cm}\usekomafont{author}}
+          {}{}
+        \makeatother
+        % Salto de página después de la portada
+        \let\originalmaketitle\maketitle
+        \renewcommand{\maketitle}{%
+          \originalmaketitle
+          \clearpage
+        }
+        % Salto de página después del índice de contenidos
+        \let\originaltableofcontents\tableofcontents
+        \renewcommand{\tableofcontents}{%
+          \originaltableofcontents
+          \clearpage
+        }
+        % Alinear arriba las figuras en páginas de flotantes
+        \makeatletter
+        \setlength{\@fptop}{0pt}
+        \makeatother
+        % Evitar que las imágenes se separen del texto
+        \usepackage{float}
+        \usepackage{placeins}
+        \usepackage{fvextra}
+        \DefineVerbatimEnvironment{Highlighting}{Verbatim}{breaklines,commandchars=\\\{\}}

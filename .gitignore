@@ -1,0 +1,20 @@
+# Encunciado de la PEC1
+RubricaPractica1.ods
+SelModelos.pdf
+
+# Python-generated files
+__pycache__/
+*.py[oc]
+build/
+dist/
+wheels/
+*.egg-info
+
+# Virtual environments
+.venv
+
+# Quarto-generated files
+.quarto/
+_freeze/
+/.quarto/
+**/*.quarto_ipynb
