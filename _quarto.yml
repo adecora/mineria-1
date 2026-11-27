@@ -51,13 +51,14 @@ format:
         href: mineria.ipynb
 
   pdf:
-    output-file: MIIA_Aprendizaje_Profundo_PEC1.pdf
+    output-file: MIIA_Mineria_de_Datos_PEC1.pdf
     documentclass: scrartcl
     titlepage: true
     toc: true
     number-sections: true
     colorlinks: true
     papersize: a4
+    fontsize: 12pt
     geometry:
       - margin=2.5cm
     fig-pos: "H"
