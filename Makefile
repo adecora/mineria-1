@@ -32,3 +32,17 @@ preview: pdf
 .PHONY: check
 check:
 	$(QUARTO_CMD) check
+
+.PHONY: entrega
+entrega:
+	rm -f Alejandro_de_Cora.zip
+	find . -type f \
+		\( -not -path "*/\.*" -o -path "*/.vscode*" \) \
+		-not -path "*/__pycache__/*" \
+		-not -path "*/docs/*" \
+		-not -name "*.zip" \
+		-not -name "play*.ipynb" \
+		-not -name "RubricaPractica1.ods" \
+		-not -name "SelModelos.pdf" \
+		| zip -r Alejandro_de_Cora.zip -@
+	@echo "Entrega zip creada: Alejandro_de_Cora.zip"

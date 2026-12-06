@@ -315,9 +315,20 @@ window.Quarto = {
   <ul>
   <li><a href="#selección-de-modelos" id="toc-selección-de-modelos" class="nav-link active" data-scroll-target="#selección-de-modelos"><span class="header-section-number">1</span> Selección de modelos</a>
   <ul class="collapse">
-  <li><a href="#mcnemar" id="toc-mcnemar" class="nav-link" data-scroll-target="#mcnemar"><span class="header-section-number">1.1</span> McNemar</a></li>
-  <li><a href="#test-de-student-pareado-5x2-validación-cruzada" id="toc-test-de-student-pareado-5x2-validación-cruzada" class="nav-link" data-scroll-target="#test-de-student-pareado-5x2-validación-cruzada"><span class="header-section-number">1.2</span> Test de Student pareado (5x2 validación cruzada)</a></li>
+  <li><a href="#contrastes-estadísticos-para-la-comparación-de-modelos" id="toc-contrastes-estadísticos-para-la-comparación-de-modelos" class="nav-link" data-scroll-target="#contrastes-estadísticos-para-la-comparación-de-modelos"><span class="header-section-number">1.1</span> Contrastes estadísticos para la comparación de modelos</a></li>
+  <li><a href="#replicabilidad-de-los-experimentos" id="toc-replicabilidad-de-los-experimentos" class="nav-link" data-scroll-target="#replicabilidad-de-los-experimentos"><span class="header-section-number">1.2</span> Replicabilidad de los experimentos</a></li>
   </ul></li>
+  <li><a href="#resumen-de-las-técnicas-solicitadas" id="toc-resumen-de-las-técnicas-solicitadas" class="nav-link" data-scroll-target="#resumen-de-las-técnicas-solicitadas"><span class="header-section-number">2</span> Resumen de las técnicas solicitadas</a>
+  <ul class="collapse">
+  <li><a href="#tests-demcnemar" id="toc-tests-demcnemar" class="nav-link" data-scroll-target="#tests-demcnemar"><span class="header-section-number">2.1</span> Tests deMcNemar</a></li>
+  <li><a href="#test-de-student-pareado-5x2-validación-cruzada" id="toc-test-de-student-pareado-5x2-validación-cruzada" class="nav-link" data-scroll-target="#test-de-student-pareado-5x2-validación-cruzada"><span class="header-section-number">2.2</span> Test de Student pareado (5x2 validación cruzada)</a></li>
+  </ul></li>
+  <li><a href="#descripción-de-los-resultados-obtenidos" id="toc-descripción-de-los-resultados-obtenidos" class="nav-link" data-scroll-target="#descripción-de-los-resultados-obtenidos"><span class="header-section-number">3</span> Descripción de los resultados obtenidos</a>
+  <ul class="collapse">
+  <li><a href="#test-de-mcnemar" id="toc-test-de-mcnemar" class="nav-link" data-scroll-target="#test-de-mcnemar"><span class="header-section-number">3.1</span> Test de McNemar</a></li>
+  <li><a href="#test-de-student-pareado-5x2-validación-cruzada-1" id="toc-test-de-student-pareado-5x2-validación-cruzada-1" class="nav-link" data-scroll-target="#test-de-student-pareado-5x2-validación-cruzada-1"><span class="header-section-number">3.2</span> Test de Student pareado (5x2 validación cruzada)</a></li>
+  </ul></li>
+  <li><a href="#conclusiones" id="toc-conclusiones" class="nav-link" data-scroll-target="#conclusiones"><span class="header-section-number">4</span> Conclusiones</a></li>
   <li><a href="#referencias" id="toc-referencias" class="nav-link" data-scroll-target="#referencias">Referencias</a></li>
   </ul>
 <div class="quarto-other-links"><h2>Otros Enlaces</h2><ul><li><a href="MIIA_Mineria_de_Datos_PEC1.pdf"><i class="bi bi-file-pdf"></i>PDF</a></li><li><a href="mineria.ipynb"><i class="bi bi-file-code"></i>Jupyter</a></li></ul></div></nav>
@@ -359,58 +370,209 @@ window.Quarto = {
 
 <section id="selección-de-modelos" class="level1" data-number="1">
 <h1 data-number="1"><span class="header-section-number">1</span> Selección de modelos</h1>
-<p>Se van a comparar dos clasificadores, un modelo de regresión logística <span class="citation" data-cites="sklearn_logistic_regression"><a href="#ref-sklearn_logistic_regression" role="doc-biblioref">[1]</a></span> y un clasificador de vecinos más cercanos <span class="citation" data-cites="sklearn_knn"><a href="#ref-sklearn_knn" role="doc-biblioref">[2]</a></span> en términos de su rendimiento sobre el conjunto de datos <em>iris</em>.</p>
-<div id="cell-fig-iris-scatter" class="cell" data-execution_count="4">
-<div class="cell-output cell-output-display">
-<div id="fig-iris-scatter" class="quarto-float quarto-figure quarto-figure-center anchored">
-<figure class="quarto-float quarto-float-fig figure">
-<div aria-describedby="fig-iris-scatter-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<img src="mineria_files/figure-html/fig-iris-scatter-output-1.png" class="img-fluid figure-img">
-</div>
-<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-iris-scatter-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figura&nbsp;1: Visualización de las características del conjunto de datos Iris
-</figcaption>
-</figure>
-</div>
-</div>
-</div>
-<p>Ambos clasificadores alcanzan una precisión del 94% sobre el conjunto de prueba. Sin embargo, no significa que clasifiquen de forma correcta las mismas observaciones, se utilizará el test de McNemar para realizar una comparación estadística de su rendimiento.</p>
-<div id="tbl-models-accuracy" class="quarto-float quarto-figure quarto-figure-center anchored">
+<p>Uno de los problemas más comunes en la minería de datos y el aprendizaje automático es la selección del modelo más adecuado para resolver un problema determinado. El objetivo es ser capaz de identificar el modelo que presente una mayor capacidad de generalización, es decir, que sea capaz de alcanzar mayor precisión y confiabilidad sobre datos que no ha visto nunca.</p>
+<p>Idealmente, si pudiéramos evaluar los modelos sobre toda la población de interés, bastaría con utilizar una métrica de rendimiento adecuada para determinar cuál de ellos presenta un mejor comportamiento. Sin embargo, en la práctica únicamente contamos con un conjunto limitado de datos que representan una muestra de dicha población.</p>
+<p>La comparación comprende dos problemas relacionados: estimar su capacidad de generalización y seleccionar un contraste estadístico compatible con el procedimiento de evaluación utilizado. Kohavi <span class="citation" data-cites="kohavi1995"><a href="#ref-kohavi1995" role="doc-biblioref">[1]</a></span> estudia el compromiso entre sesgo y varianza de distintos estimadores. El sesgo representa la diferencia entre el valor esperado de la estimación y el rendimiento que se pretende estimar, mientras que la varianza refleja el grado de variabilidad de la estimación. Si reducimos el conjunto de entrenamiento el modelo dispone de menos información para aprender los patrones presentes en los datos y como consecuencia las estimaciones obtenidas resultan pesimistas, mientras que si disponemos de un conjunto de prueba pequeño, aumenta la incertidumbre asociada a la estimación del rendimiento lo que puede dificultar la comparación de los modelos.</p>
+<div id="tbl-kohavi" class="quarto-float quarto-figure quarto-figure-center anchored" data-tbl-colwidths="[25,75]">
 <figure class="quarto-float quarto-float-tbl figure">
-<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-models-accuracy-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Tabla&nbsp;1: Precision de los modelos
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-kohavi-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Tabla&nbsp;1: Técnicas de estimación del rendimiento predictivo.
 </figcaption>
-<div aria-describedby="tbl-models-accuracy-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div aria-describedby="tbl-kohavi-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <table class="caption-top table">
+<colgroup>
+<col style="width: 25%">
+<col style="width: 75%">
+</colgroup>
 <thead>
 <tr class="header">
-<th>Model</th>
-<th>Accuracy</th>
+<th>Técnica</th>
+<th>Fundamento y limitaciones</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
-<td>LogisticRegression</td>
-<td>0.9467</td>
+<td>Hold-out</td>
+<td>Una partición entrenamiento/prueba. Sencillo y económico, pero dependiente de la partición. La estratificación conserva aproximadamente las proporciones de clases.</td>
 </tr>
 <tr class="even">
-<td>KNeighborsClassifier</td>
-<td>0.9467</td>
+<td>Hold-out repetido</td>
+<td>Repite particiones aleatorias, explora la variabilidad, aunque las muestras reutilizadas generan dependencia.</td>
+</tr>
+<tr class="odd">
+<td>Validación cruzada (<span class="math inline">\(k\text{-fold}\)</span>)</td>
+<td>Cada bloque se utiliza una vez como prueba y los restantes para entrenar. Aprovecha los datos, pero los entrenamientos se solapan.</td>
+</tr>
+<tr class="even">
+<td>Leave-one-out</td>
+<td>Caso <span class="math inline">\(k=n\)</span> entrena con casi todos los datos, con alto coste y estimaciones dependientes.</td>
+</tr>
+<tr class="odd">
+<td>Bootstrap</td>
+<td>Muestreo con reemplazamiento. Permite evaluar sobre observaciones no seleccionadas. El sesgo depende del estimador y del algoritmo.</td>
 </tr>
 </tbody>
 </table>
 </div>
 </figure>
 </div>
-<section id="mcnemar" class="level2" data-number="1.1">
-<h2 data-number="1.1" class="anchored" data-anchor-id="mcnemar"><span class="header-section-number">1.1</span> McNemar</h2>
+<p>Los resultados de Kohavi <span class="citation" data-cites="kohavi1995"><a href="#ref-kohavi1995" role="doc-biblioref">[1]</a></span> recomiendan la validación cruzada estratificada de diez bloques en las condiciones estudiadas, sin embargo esto no constituye una regla universal.</p>
+<section id="contrastes-estadísticos-para-la-comparación-de-modelos" class="level2" data-number="1.1">
+<h2 data-number="1.1" class="anchored" data-anchor-id="contrastes-estadísticos-para-la-comparación-de-modelos"><span class="header-section-number">1.1</span> Contrastes estadísticos para la comparación de modelos</h2>
+<p>Dietterich <span class="citation" data-cites="dietterich1998"><a href="#ref-dietterich1998" role="doc-biblioref">[2]</a></span> analiza diferentes contrastes estadísticos para comparar el rendimiento de dos algoritmos de clasificación entrenados y evaluados sobre el mismo conjunto de datos. La elección ha de tener en cuenta el carácter pareado de las evaluaciones, dado que ambos modelos se evalúan sobre las mismas observaciones, así como la dependencia entre las estimaciones del rendimiento derivada de la reutilización de los datos’</p>
+<div id="tbl-dietterich" class="quarto-float quarto-figure quarto-figure-center anchored" data-tbl-colwidths="[25,75]">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-dietterich-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Tabla&nbsp;2: Contrastes estadísticos para la comparación de clasificadores.
+</figcaption>
+<div aria-describedby="tbl-dietterich-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 25%">
+<col style="width: 75%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Contraste</th>
+<th>Ventajas y limitaciones</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Diferencia de proporciones independientes</td>
+<td>Sencillo, pero ignora la dependencia de los aciertos sobre casos comunes.</td>
+</tr>
+<tr class="even">
+<td><span class="math inline">\(t\)</span> pareado sobre hold-out repetido</td>
+<td>Compara diferencias de rendimiento, la reutilización de datos puede aumentar el error de tipo I.</td>
+</tr>
+<tr class="odd">
+<td><span class="math inline">\(t\)</span> pareado sobre <span class="math inline">\(k\)</span>-fold</td>
+<td>Aprovecha las diferencias por bloque, pero el solapamiento de entrenamientos incumple la independencia.</td>
+</tr>
+<tr class="even">
+<td>McNemar</td>
+<td>Respeta el emparejamiento de predicciones, no mide directamente la variabilidad del entrenamiento.</td>
+</tr>
+<tr class="odd">
+<td><span class="math inline">\(t\)</span> de Dietterich 5×2 CV</td>
+<td>Estima variación entre particiones, requiere diez entrenamientos por algoritmo y su distribución de referencia es aproximada.</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<p>Los resultados de Dietterich <span class="citation" data-cites="dietterich1998"><a href="#ref-dietterich1998" role="doc-biblioref">[2]</a></span> recomienda McNemar cuando el entrenamiento es costoso y el contraste 5×2 CV cuando es viable repetirlo. Sin embargo, ninguna de las técnicas elimina todas las fuentes de incertidumbre asociadas a la comparación de modelos.</p>
+</section>
+<section id="replicabilidad-de-los-experimentos" class="level2" data-number="1.2">
+<h2 data-number="1.2" class="anchored" data-anchor-id="replicabilidad-de-los-experimentos"><span class="header-section-number">1.2</span> Replicabilidad de los experimentos</h2>
+<p>Además de obtener estimaciones fiables del rendimiento predictivo de los modelos, otro aspecto fundamental en la selección de modelos es la estabilidad de las conclusiones obtenidas.</p>
+<p>Esta problemática es estudiada por <span class="citation" data-cites="bouckaert2004"><a href="#ref-bouckaert2004" role="doc-biblioref">[3]</a></span>, quién introduce la replicabilidad con un criterio adicional para evaluar la calidad del los procedimientos experimentales utilizados en la comparación de clasificadores.</p>
+<p>Realizamos un experimento para comparar dos modelos de clasificación. Como resultado del experimento, concluimos que no existe evidencia estadística suficiente para afirmar afirmar que alguno de los modelos presente un rendimiento superior al otro.</p>
+<p>¿Qué ocurriría si al repetir el mismo experimento utilizando una semilla aleatoria diferente obtuviésemos una conclusión distinta? Las conclusiones del experimento estarían condicionadas por la partición aleatoria de los datos, lo que indica una limitación de la replicabilidad del experimento.</p>
+<p>Tradicionalmente, la calidad de un contraste de hipótesis se evalúa considerando la probabilidad de cometer errores de tipo I y de tipo II. Bouckaert propone considerar además la replicabilidad, la probabilidad de obtener las misma conclusión al repetir un experimento bajo diferentes aleatorizaciones de los datos.</p>
+<div id="tbl-quality-of-experiments" class="quarto-float quarto-figure quarto-figure-center anchored" data-tbl-colwidths="[15,85]">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-quality-of-experiments-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Tabla&nbsp;3: Criterios de calidad de un procedimiento experimental.
+</figcaption>
+<div aria-describedby="tbl-quality-of-experiments-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 15%">
+<col style="width: 85%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Criterio</th>
+<th style="text-align: left;">Descripción</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Error tipo I</td>
+<td style="text-align: left;">Probabilidad de rechazar la hipótesis nula cuando esta es verdadera</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Error tipo II</td>
+<td style="text-align: left;">Probabilidad de no rechazar la hipótesis nula cuando esta es falsa</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Replicabilidad</td>
+<td style="text-align: left;">Probabilidad de obtener la misma conclusión estadística al repetir el procedimiento experimental</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<p>Una replicabilidad alta no garantiza que las conclusiones del experimento sean correctas, puesto que el experimento puede estar produciendo conclusiones erróneas de forma consistente. Por ello, la replicabilidad debe considerarse conjuntamente con los errores de tipo I y de tipo II.</p>
+</section>
+</section>
+<section id="resumen-de-las-técnicas-solicitadas" class="level1" data-number="2">
+<h1 data-number="2"><span class="header-section-number">2</span> Resumen de las técnicas solicitadas</h1>
+<section id="tests-demcnemar" class="level2" data-number="2.1">
+<h2 data-number="2.1" class="anchored" data-anchor-id="tests-demcnemar"><span class="header-section-number">2.1</span> Tests deMcNemar</h2>
+<p>El test de McNemar <span class="citation" data-cites="mcnemar1947"><a href="#ref-mcnemar1947" role="doc-biblioref">[4]</a></span>, es una prueba estadística que se utiliza para evaluar datos pareados y variables dicotómicas, se aplica a clasificadores cuando ambos predicen los mismos casos.</p>
+<div class="quarto-layout-panel" data-layout="[50,50]">
+<div class="quarto-layout-row quarto-layout-valign-center">
+<div class="quarto-layout-cell" style="flex-basis: 50.0%;justify-content: flex-start;">
+<div id="fig-mcnemar-contingency-table" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-mcnemar-contingency-table-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="./assets/mcnemar-contingency-table.png" class="img-fluid figure-img" style="width:100.0%">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-mcnemar-contingency-table-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figura&nbsp;1: Tabla de contingencia 2x2
+</figcaption>
+</figure>
+</div>
+</div>
+<div class="quarto-layout-cell" style="flex-basis: 50.0%;justify-content: flex-start;">
+<p>Dos modelos ya entrenados y evaluados sobre las mismas muestras del conjunto de prueba, para cada observación sabemos si el modelo 1 acertó o falló y lo mismo para el modelo 2, lo que nos permite construir la tabla de contingencia, <a href="#fig-mcnemar-contingency-table" class="quarto-xref">Figura&nbsp;1</a>.</p>
+</div>
+</div>
+</div>
+<p>Los casos b (sólo el modelo 1 acierta) y c (sólo el modelo 2 acierta) son los que nos permite discriminar los modelos. El contraste bilateral plantea la hipótesis nula: <span class="math inline">\(H_0: P(b) = P(c)\)</span>, no hay diferencia significante en el rendimiento de los modelos, frente a la hipótesis alternativa <span class="math inline">\(H_1: P(b) \neq P(c)\)</span> uno de los modelos mejora en rendimiento al otro.</p>
+<p>La prueba asintótica original utiliza el estadístico</p>
+<p><span class="math display">\[
+\chi^2 = \frac{(b-c)^2}{b+c}.
+\]</span></p>
+<p>Existe además una corrección de continuidad posterior,</p>
+<p><span class="math display">\[
+\chi^2_{\text{corr}} =
+\frac{\left[\max(0, |b-c|-1)\right]^2}{b+c},
+\]</span></p>
+<p>y una prueba exacta binomial bilateral. Con pocas discordancias, las tres pueden dar diferentes <span class="math inline">\(p\)</span>-valores.</p>
+</section>
+<section id="test-de-student-pareado-5x2-validación-cruzada" class="level2" data-number="2.2">
+<h2 data-number="2.2" class="anchored" data-anchor-id="test-de-student-pareado-5x2-validación-cruzada"><span class="header-section-number">2.2</span> Test de Student pareado (5x2 validación cruzada)</h2>
+<p>Dietterich <span class="citation" data-cites="dietterich1998"><a href="#ref-dietterich1998" role="doc-biblioref">[2]</a></span> propone cinco particiones aleatorias en dos bloques, intercambiando entrenamiento y prueba en cada repetición. En esta práctica se estratifican los bloques. Sea <span class="math inline">\(d_{ij}\)</span> la diferencia de exactitud entre A y B en el bloque <span class="math inline">\(j\)</span> de la repetición <span class="math inline">\(i\)</span>. Se contrasta <span class="math inline">\(H_0:\mu_d=0\)</span> frente a <span class="math inline">\(H_1:\mu_d\neq0\)</span>. Se calcula:</p>
+<p><span class="math display">\[
+\bar d_i=\frac{d_{i1}+d_{i2}}2,\quad s_i^2=\sum_{j=1}^2(d_{ij}-\bar d_i)^2,
+\qquad t=\frac{d_{11}}{\sqrt{\sum_{i=1}^5s_i^2/5}}.
+\]</span></p>
+<p>Bajo la hipótesis nula, <span class="math inline">\(t\)</span> sigue aproximadamente una distribución de Student con cinco grados de libertad.</p>
+<p>Frente a McNemar, incorpora la variabilidad asociada al entrenamiento y permite utilizar distintas métricas de rendimiento. A diferencia del test t pareado convencional sobre validación cruzada, utiliza conjuntos de entrenamiento disjuntos dentro de cada repetición y una estimación alternativa de la varianza, aunque esto no elimina completamente la dependencia.</p>
+<p>Entre sus limitaciones presenta un mayor coste computacional, el entrenamiento se realiza con únicamente la mitad de las observaciones y el estadístico depende de la primera diferencia de rendimiento.</p>
+</section>
+</section>
+<section id="descripción-de-los-resultados-obtenidos" class="level1" data-number="3">
+<h1 data-number="3"><span class="header-section-number">3</span> Descripción de los resultados obtenidos</h1>
+<p>Se van a comparar dos clasificadores, un modelo de regresión logística <span class="citation" data-cites="sklearn_logistic_regression"><a href="#ref-sklearn_logistic_regression" role="doc-biblioref">[5]</a></span> y un clasificador de K vecinos más cercanos <span class="citation" data-cites="sklearn_knn"><a href="#ref-sklearn_knn" role="doc-biblioref">[6]</a></span> en términos de su rendimiento sobre el conjunto de datos <em>iris</em> <span class="citation" data-cites="sklearn2024iris"><a href="#ref-sklearn2024iris" role="doc-biblioref">[7]</a></span>.</p>
+<section id="test-de-mcnemar" class="level2" data-number="3.1">
+<h2 data-number="3.1" class="anchored" data-anchor-id="test-de-mcnemar"><span class="header-section-number">3.1</span> Test de McNemar</h2>
+<div class="quarto-layout-panel" data-layout="[60,40]">
+<div class="quarto-layout-row quarto-layout-valign-center">
+<div class="quarto-layout-cell" style="flex-basis: 60.0%;justify-content: flex-start;">
 <p>En la <a href="#fig-mcnemar-table" class="quarto-xref">Figura&nbsp;2</a> se muestra la tabla de contingencia de McNemar para los modelos entrenados, en ella se puede observar que el modelo 1 tiene 1 predicción correcta que el modelo 2 falla y de la misma forma el modelo 2 tiene una predicción correcta que el modelo 1 falla. Por tanto, la proporción 1:1, deja intuir que el test de Mcnemar no va a poder concluir que exista una diferencia significante entre ambos modelos.</p>
-<div id="cell-fig-mcnemar-table" class="cell">
-<div class="cell-output cell-output-display">
+</div>
+<div class="quarto-layout-cell" style="flex-basis: 40.0%;justify-content: flex-start;">
 <div id="fig-mcnemar-table" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-mcnemar-table-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<img src="mineria_files/figure-html/fig-mcnemar-table-output-1.png" class="img-fluid figure-img">
+<img src="./assets/tabla-contingencia-mcnemar.png" class="img-fluid figure-img" style="width:100.0%">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-mcnemar-table-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Figura&nbsp;2: Tabla de contingencia de McNemar
@@ -419,13 +581,13 @@ Figura&nbsp;2: Tabla de contingencia de McNemar
 </div>
 </div>
 </div>
-<p>En el test de Mcnemar, se establece como hipótesis nula: <span class="math inline">\(H_0: P(b) = P(c)\)</span>, no hay diferencia significante en el rendimiento de los modelos. La hipótesis alternativa <span class="math inline">\(H_1: P(b) \neq P(c)\)</span> plantea que uno de los modelos mejora en rendimiento al otro.</p>
+</div>
 <p>Se establece el nivel de significación para rechazar la hipótesis nula en <span class="math inline">\(\alpha = 0.05\)</span>, es necesario calcular el <span class="math inline">\(p\text{-valor}\)</span>, si es menor que el nivel de significación, se rechaza la hipótesis nula que establece que el rendimiento de los dos modelos es el mismo.</p>
 <p>Para el cálculo del <span class="math inline">\(p\text{-valor}\)</span>, en los casos en los que los modelos difieren en sus predicciones están por debajo de (<span class="math inline">\(b + c = 1 + 1 = 2 &lt; 25\)</span>), se recomienda utilizar la versión exacta del test, basada en la distribución binomial, en lugar de la aproximación mediante <span class="math inline">\(\text{chi-cuadrado}\)</span>.</p>
 <div id="tbl-mcnemar" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-tbl figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-mcnemar-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Tabla&nbsp;2: Resultados del test de McNemar
+Tabla&nbsp;4: Resultados del test de McNemar
 </figcaption>
 <div aria-describedby="tbl-mcnemar-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <table class="caption-top table">
@@ -445,17 +607,15 @@ Tabla&nbsp;2: Resultados del test de McNemar
 </div>
 </figure>
 </div>
-<p>En la <a href="#tbl-mcnemar" class="quarto-xref">Tabla&nbsp;2</a>, se muestran los resultados de test de McNemar. Dado que el <span class="math inline">\(p\text{-valor}\)</span> obtenido <span class="math inline">\(p = 1.0\)</span> es superior al nivel de significación establecido <span class="math inline">\(\alpha = 0.05\)</span> no se rechaza la hipótesis nula. Esto indica que las diferencias observadas en los aciertos de ambos modelos no proporcionan evidencia estadística suficiente parea afirmar que existen diferencias significativas en su rendimiento predictivo.</p>
+<p>En la <a href="#tbl-mcnemar" class="quarto-xref">Tabla&nbsp;4</a>, se muestran los resultados de test de McNemar. Dado que el <span class="math inline">\(p\text{-valor}\)</span> obtenido <span class="math inline">\(p = 1.0\)</span> es superior al nivel de significación establecido <span class="math inline">\(\alpha = 0.05\)</span> no se rechaza la hipótesis nula. Esto indica que las diferencias observadas en los aciertos de ambos modelos no proporcionan evidencia estadística suficiente parea afirmar que existen diferencias significativas en su rendimiento predictivo.</p>
 </section>
-<section id="test-de-student-pareado-5x2-validación-cruzada" class="level2" data-number="1.2">
-<h2 data-number="1.2" class="anchored" data-anchor-id="test-de-student-pareado-5x2-validación-cruzada"><span class="header-section-number">1.2</span> Test de Student pareado (5x2 validación cruzada)</h2>
-<p>Dietterich <span class="citation" data-cites="dietterich1998"><a href="#ref-dietterich1998" role="doc-biblioref">[3]</a></span>, propone el uso de la estadística t de Student para comparar el rendimiento de dos modelos. El procedimiento consiste en utilizar validación cruzada con 2 bloques repitiendo la selección aleatoria pero estratificada de los bloques 5 veces, intercambiando en cada repetición los conjuntos de entrenamiento y de test.</p>
-<p>La hipótesis nula establece que la diferencia de rendimiento de los modelos es despreciable, <span class="math inline">\(H_0:\mu_d=0\)</span>, mientras que la hipótesis alternativa, <span class="math inline">\(H_1:\mu_d\neq0\)</span>, plantea que existen diferencias en el rendimiento de los modelos.</p>
+<section id="test-de-student-pareado-5x2-validación-cruzada-1" class="level2" data-number="3.2">
+<h2 data-number="3.2" class="anchored" data-anchor-id="test-de-student-pareado-5x2-validación-cruzada-1"><span class="header-section-number">3.2</span> Test de Student pareado (5x2 validación cruzada)</h2>
 <p>Se establece el nivel de significación para rechazar la hipótesis nula en <span class="math inline">\(\alpha = 0.05\)</span>, es necesario calcular el <span class="math inline">\(p\text{-valor}\)</span>, si es menor que el nivel de significación, se rechaza la hipótesis nula.</p>
 <div id="tbl-dietterich" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-tbl figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-dietterich-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Tabla&nbsp;3: Resultados del test de Dietterich 5x2
+Tabla&nbsp;5: Resultados del test de Dietterich 5x2
 </figcaption>
 <div aria-describedby="tbl-dietterich-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <table class="caption-top table">
@@ -475,13 +635,18 @@ Tabla&nbsp;3: Resultados del test de Dietterich 5x2
 </div>
 </figure>
 </div>
-<p>En la <a href="#tbl-dietterich" class="quarto-xref">Tabla&nbsp;3</a> se muestran los resultados del test. En este caso el <span class="math inline">\(p\text{-valor}\)</span> obtenido <span class="math inline">\(p = 0.24\)</span> es superior al nivel de significación establecido <span class="math inline">\(\alpha = 0.05\)</span>, así que en este caso se puede afirmar que no existen evidencias suficientes para rechazar la hipótesis nula.</p>
-<div id="cell-fig-t-distribution" class="cell" data-execution_count="41">
-<div class="cell-output cell-output-display">
+<p>En la <a href="#tbl-dietterich" class="quarto-xref">Tabla&nbsp;5</a> se muestran los resultados del test. En este caso el <span class="math inline">\(p\text{-valor}\)</span> obtenido <span class="math inline">\(p = 0.24\)</span> es superior al nivel de significación establecido <span class="math inline">\(\alpha = 0.05\)</span>, así que en este caso se puede afirmar que no existen evidencias suficientes para rechazar la hipótesis nula.</p>
+<div class="quarto-layout-panel" data-layout="[40,60]">
+<div class="quarto-layout-row quarto-layout-valign-center">
+<div class="quarto-layout-cell" style="flex-basis: 40.0%;justify-content: flex-start;">
+<p>En la <a href="#fig-t-distribution" class="quarto-xref">Figura&nbsp;3</a>, se representa la distribución t de Student con cinco grados de libertad, junto con las regiones de rechazo que corresponden a un nivel de significación de <span class="math inline">\(\alpha = 0.05\)</span>.</p>
+<p>El estadístico obtenido <span class="math inline">\(t\text{-stat} = 1.35\)</span> no se encuentra dentro de la región de rechazo.</p>
+</div>
+<div class="quarto-layout-cell" style="flex-basis: 60.0%;justify-content: flex-start;">
 <div id="fig-t-distribution" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-t-distribution-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<img src="mineria_files/figure-html/fig-t-distribution-output-1.png" class="img-fluid figure-img">
+<img src="./assets/distribution-t-student.png" class="img-fluid figure-img" style="width:100.0%">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-t-distribution-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Figura&nbsp;3: Distribución t con 5 grados de libertad
@@ -490,21 +655,37 @@ Figura&nbsp;3: Distribución t con 5 grados de libertad
 </div>
 </div>
 </div>
-<p>En la <a href="#fig-t-distribution" class="quarto-xref">Figura&nbsp;3</a>, se representa la distribución t de Student con cinco grados de libertad, junto con las regiones de rechazo que corresponden a un nivel de significación de <span class="math inline">\(\alpha = 0.05\)</span>.</p>
-<p>El estadístico obtenido <span class="math inline">\(t\text{-stat} = 1.35\)</span> no se encuentra dentro de la región de rechazo.</p>
+</div>
 </section>
+</section>
+<section id="conclusiones" class="level1" data-number="4">
+<h1 data-number="4"><span class="header-section-number">4</span> Conclusiones</h1>
+<p>Los resultados obtenidos mediante los experimentos realizados, McNemar y Diettrich, son consistentes entre sí. En ambos casos, los <span class="math inline">\(p\text{-valores}\)</span> obtenidos son mayores que el nivel de significación elegido, lo que indica que no se pueden rechazar las respectivas hipótesis nulas.</p>
+<p>En consecuencia, bajo las condiciones consideradas, no existe evidencia estadística suficiente para afirmar que el modelo de regresión logística y el clasificador de K vecinos más cercanos presenten diferencias significativas en sus tasas de predicciones correctas. Sin embargo, esto no implica que podamos afirmar que ambos modelos sean equivalentes.</p>
 </section>
 <section id="referencias" class="level1 unnumbered">
 <h1 class="unnumbered">Referencias</h1>
 <div id="refs" class="references csl-bib-body" data-entry-spacing="0" role="list">
-<div id="ref-sklearn_logistic_regression" class="csl-entry" role="listitem">
-<div class="csl-left-margin">[1] </div><div class="csl-right-inline">Scikit-learn developers, <span>«Logistic Regression»</span>. Scikit-learn User Guide. Disponible en: <a href="https://scikit-learn.org/stable/modules/linear_model.html#logistic-regression">https://scikit-learn.org/stable/modules/linear_model.html#logistic-regression</a></div>
-</div>
-<div id="ref-sklearn_knn" class="csl-entry" role="listitem">
-<div class="csl-left-margin">[2] </div><div class="csl-right-inline">Scikit-learn developers, <span>«Nearest Neighbors Classification»</span>. Scikit-learn User Guide. Disponible en: <a href="https://scikit-learn.org/stable/modules/neighbors.html#nearest-neighbors-classification">https://scikit-learn.org/stable/modules/neighbors.html#nearest-neighbors-classification</a></div>
+<div id="ref-kohavi1995" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[1] </div><div class="csl-right-inline">R. Kohavi, <span>«A Study of Cross-Validation and Bootstrap for Accuracy Estimation and Model Selection»</span>, en <em>Proceedings of the Fourteenth International Joint Conference on Artificial Intelligence (IJCAI)</em>, 1995, pp. 1137-1143. Disponible en: <a href="https://www.ijcai.org/Proceedings/95-2/Papers/016.pdf">https://www.ijcai.org/Proceedings/95-2/Papers/016.pdf</a></div>
 </div>
 <div id="ref-dietterich1998" class="csl-entry" role="listitem">
-<div class="csl-left-margin">[3] </div><div class="csl-right-inline">T. G. Dietterich, <span>«Approximate Statistical Tests for Comparing Supervised Classification Learning Algorithms»</span>, <em>Neural Computation</em>, vol. 10, n.º 7, pp. 1895-1923, 1998, doi: <a href="https://doi.org/10.1162/089976698300017197">10.1162/089976698300017197</a>.</div>
+<div class="csl-left-margin">[2] </div><div class="csl-right-inline">T. G. Dietterich, <span>«Approximate Statistical Tests for Comparing Supervised Classification Learning Algorithms»</span>, <em>Neural Computation</em>, vol. 10, n.º 7, pp. 1895-1923, 1998, doi: <a href="https://doi.org/10.1162/089976698300017197">10.1162/089976698300017197</a>.</div>
+</div>
+<div id="ref-bouckaert2004" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[3] </div><div class="csl-right-inline">R. R. Bouckaert, <span>«Estimating Replicability of Classifier Learning Experiments»</span>, en <em>Proceedings of the Twenty-First International Conference on Machine Learning</em>, en ICML ’04. New York, NY, USA: ACM, 2004. doi: <a href="https://doi.org/10.1145/1015330.1015338">10.1145/1015330.1015338</a>.</div>
+</div>
+<div id="ref-mcnemar1947" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[4] </div><div class="csl-right-inline">Q. McNemar, <span>«Note on the Sampling Error of the Difference Between Correlated Proportions or Percentages»</span>, <em>Psychometrika</em>, vol. 12, n.º 2, pp. 153-157, jun. 1947, doi: <a href="https://doi.org/10.1007/BF02295996">10.1007/BF02295996</a>.</div>
+</div>
+<div id="ref-sklearn_logistic_regression" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[5] </div><div class="csl-right-inline">Scikit-learn developers, <span>«Logistic Regression»</span>. Scikit-learn User Guide. Disponible en: <a href="https://scikit-learn.org/stable/modules/linear_model.html#logistic-regression">https://scikit-learn.org/stable/modules/linear_model.html#logistic-regression</a></div>
+</div>
+<div id="ref-sklearn_knn" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[6] </div><div class="csl-right-inline">Scikit-learn developers, <span>«Nearest Neighbors Classification»</span>. Scikit-learn User Guide. Disponible en: <a href="https://scikit-learn.org/stable/modules/neighbors.html#nearest-neighbors-classification">https://scikit-learn.org/stable/modules/neighbors.html#nearest-neighbors-classification</a></div>
+</div>
+<div id="ref-sklearn2024iris" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[7] </div><div class="csl-right-inline">Scikit-learn developers, <span>«The Iris Dataset»</span>. [En línea]. Disponible en: <a href="https://scikit-learn.org/1.5/auto_examples/datasets/plot_iris_dataset.html">https://scikit-learn.org/1.5/auto_examples/datasets/plot_iris_dataset.html</a></div>
 </div>
 </div>
 
