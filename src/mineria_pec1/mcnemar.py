@@ -68,6 +68,7 @@ def plot_mcnemar_table(table, *, figsize=(5, 4)):
 
     Returns
     =======
+    fig: Objeto Figure de Matplotlib con la figura generada.
     ax: Objeto Axes de Matplotlib con el gráfico generado.
     """
 
@@ -78,6 +79,17 @@ def plot_mcnemar_table(table, *, figsize=(5, 4)):
         np.arange(4).reshape(2, 2),
         annot=table,
         fmt="d",
+        annot_kws={"va": "bottom"},
+        cmap=colors,
+        cbar=False,
+        linewidths=0.75,
+        ax=ax,
+    )
+    sns.heatmap(
+        np.arange(4).reshape(2, 2),
+        annot=np.array(["(a)", "(b)", "(c)", "(d)"]).reshape(2, 2),
+        annot_kws={"va": "top"},
+        fmt="",
         cmap=colors,
         cbar=False,
         linewidths=0.75,
@@ -96,7 +108,7 @@ def plot_mcnemar_table(table, *, figsize=(5, 4)):
         top=False, bottom=False, labeltop=True, labelbottom=False, left=False
     )
 
-    return ax
+    return fig, ax
 
 
 def mcnemar_test(table, *, continuity=True, exact=False):
