@@ -15,3 +15,8 @@ Para instalar el entorno en local, necesitas tener instalado [`uv`](https://docs
 ```bash
 uv sync
 ```
+
+## GitHub pages
+
+La memoria también se encuentra desplegada en: [https://adecora.github.io/mineria-1/mineria.html](https://adecora.github.io/mineria-1/mineria.html).
+
